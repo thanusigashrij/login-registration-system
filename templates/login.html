@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login Page</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e9d5ff, #ffd6e8);
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-weight: normal;
+        }
+
+        .form-group {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+
+        label {
+            width: 40%;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        input {
+            width: 58%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 9px;
+            margin-top: 12px;
+            background: #d8b4fe;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        #message {
+            margin-top: 10px;
+            font-size: 13px;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Login</h2>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label>User Name</label>
+                <input type="text" id="username" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" required>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p id="message"></p>
+
+        <a href="/register-page">Go to Register</a>
+
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const res = await fetch("/login-check", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    username: document.getElementById("username").value,
+                    password: document.getElementById("password").value
+                })
+            });
+
+            const data = await res.json();
+
+            if (data.redirect) {
+                window.location.href = data.redirect;
+            } else {
+                document.getElementById("message").innerText = data.message;
+            }
+        });
+    </script>
+
+</body>
+
+</html>
